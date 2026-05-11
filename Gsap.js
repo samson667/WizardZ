@@ -263,21 +263,37 @@ char.forEach(oneChar => {
   service.innerHTML += `<span>${oneChar}</span>`
 })
 
-gsap.from('.services h3 span', {
+let page2 = gsap.timeline({
+  scrollTrigger: {
+    trigger: '.section2',
+    // markers: true,
+    start: '-10% 58%',
+    end: '+=30%'
+  }
+})
+page2.from('.services h3 ', {
+  delay: 0.1,
+  x: -50,
+  opacity: 0,
+  duration: 0.3
+})
+page2.from('.services h3 span', {
   duration: 0.5,
   stagger: 0.12,
   y: 50,
   opacity: 0,
-  ease: 'back.out(2)',
-  scrollTrigger: {
-    trigger: '.section2',
-    // markers: true,
-    start: '-10% 50%',
-    end: '+=30%',
-    
-  }
+  ease: 'back.out(2)'
 })
 
-  let page2 = gsap.timeline({
-  
-  })
+
+page2.to('#span1', {
+  backgroundPosition: '0% 0',
+  duration: 1.1,
+  ease: 'power2.out'
+},"-=1.1")
+
+page2.to('#span2', {
+  backgroundPosition: '100% 0',
+  duration: 1,
+  ease: 'power2.out'
+}, "-=1")

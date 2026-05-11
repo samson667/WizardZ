@@ -219,16 +219,18 @@ nav h1 i {
 /* LOGOS */
 
 .logoWrap {
-  display: flex;
-  width: 100%;
-  overflow: hidden;
+    display: flex;
+    width: 100%;
+    overflow: hidden;
 }
-.sectionBottom i{
+
+.sectionBottom i {
     color: rgb(0, 0, 0);
     font-size: 2vmax;
     /* width */
     rotate: 360deg;
 }
+
 .sectionBottom {
     display: flex;
     flex-shrink: 0;
@@ -236,7 +238,7 @@ nav h1 i {
     gap: 5rem;
     padding: 2rem 3rem;
     /* transform: translateX(-100%); */
-    
+
 }
 
 .sectionBottom img {
@@ -252,27 +254,28 @@ nav h1 i {
     filter: grayscale(100%) opacity(7)
 }
 
-#secound{
+#secound {
     height: 2.5vmax;
     filter: grayscale(100%) opacity(7)
 }
-#third{
+
+#third {
     height: 7vmax;
     filter: grayscale(100%) opacity(0.7)
 }
 
-#forth{
+#forth {
     height: 5vmax;
     filter: grayscale(100%) opacity(0.5);
 
 }
 
-#fifth{
+#fifth {
     height: 2.5vmax;
     filter: grayscale(100%) opacity(200%) brightness(100%);
 }
 
-#six{
+#six {
     height: 8vmax;
     filter: grayscale(100%) opacity(0.45);
 }
@@ -304,16 +307,44 @@ nav h1 i {
     padding: 0.2em 0.5em;
     border-radius: 0.2em;
     font-size: clamp(1.8rem, 3vw, 3.5rem);
-    overflow:hidden;
+    overflow: hidden;
     font-weight: 600;
 }
-.services h3 span{
-   display:inline-block;
+
+.services h3 span {
+    display: inline-block;
 }
+
 .section2 .services p {
     max-width: 650px;
     line-height: 1.6;
     font-size: 1rem;
+}
+
+.section2 .services p span {
+    display: block;
+    font-size: 1.1em;
+
+}
+
+#span1{
+    background: linear-gradient(to right, #000000 50%, #ffffff 50%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+#span2{
+    background: linear-gradient(to right, #ffffff 50%, #000000 50%);
+    background-size: 200% 100%;
+    background-position: 0% 0;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 /* CONTAINER */

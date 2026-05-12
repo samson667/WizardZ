@@ -8,7 +8,7 @@ let modal = document.querySelector('.modal')
 let nav = document.querySelector('nav')
 let service = document.querySelector('.services h3')
 
-// <-------------------------menu open close-------------------->
+// <-------------------------menu open close-------------------------------->
 function menu_opn_clos () {
   let tl_menu = gsap.timeline({
     paused: true,
@@ -62,7 +62,7 @@ function menu_opn_clos () {
 }
 menu_opn_clos()
 
-// <-------------------------Scroll nav hide-------------------->
+// <-------------------------Scroll nav hide-------------------------------->
 ScrollTrigger.create({
   start: 'top top',
   end: 'max',
@@ -121,7 +121,7 @@ function btn_hover_text_up () {
 }
 btn_hover_text_up()
 
-// <------------------------start pages animation--------------------->
+// <------------------------start pages animation--------------------------->
 function page1_animation () {
   let page1_tl = gsap.timeline()
 
@@ -259,7 +259,7 @@ function page1_animation () {
 }
 page1_animation()
 
-// -------------------------------------page2----------------------------->
+// -------------------------------------page2------------------------------->
 function page2_animation () {
   let texts = 'Services'
   let char = texts.split('')
@@ -360,4 +360,4 @@ function page2_animation () {
 }
 page2_animation() 
 
-// ------------------------------------footer------------------------------->
+

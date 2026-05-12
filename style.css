@@ -17,6 +17,7 @@ body {
     width: 100%;
     min-height: 100vh;
     background-color: #fff;
+    overflow-x: hidden;
 
 }
 
@@ -33,6 +34,7 @@ main {
     display: flex;
     flex-direction: column;
     padding-top: 60px;
+    overflow-x: hidden;
 }
 
 /* NAVBAR */
@@ -67,6 +69,7 @@ nav h1 i {
 
 
 }
+
 
 
 .menulist {
@@ -121,8 +124,13 @@ nav h1 i {
 
 .part2 h4 {
     font-size: clamp(14px, 1.2vw, 18px);
+    padding-bottom: 0.5em;
 }
-
+.part2 h4:hover{
+    color: rgb(139, 211, 52) ;
+    border-bottom: 1px solid black;
+    
+}
 .part2 button {
     font-size: 1em;
     /* padding: 0.6rem 1rem; */
@@ -291,6 +299,7 @@ nav h1 i {
     display: flex;
     flex-direction: column;
     gap: 4rem;
+    overflow-x: hidden;
 }
 
 /* SERVICES TOP */

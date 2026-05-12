@@ -81,7 +81,7 @@ ScrollTrigger.create({
   }
 })
 
-// -------------------------------btn hover---------------------------------
+// -------------------------------btn hover--------------------------------->
 
 function btn_hover_text_up () {
   const btn = document.querySelector('.btn')
@@ -122,178 +122,242 @@ function btn_hover_text_up () {
 btn_hover_text_up()
 
 // <------------------------start pages animation--------------------->
-let page1_tl = gsap.timeline()
+function page1_animation () {
+  let page1_tl = gsap.timeline()
 
-page1_tl.from('nav h1', {
-  y: -30,
-  duration: 1,
-  delay: 0.6,
-  opacity: 0,
-  ease: 'power4.out'
-})
+  page1_tl.from('nav h1', {
+    y: -30,
+    duration: 1,
+    delay: 0.6,
+    opacity: 0,
+    ease: 'power4.out'
+  })
 
-// 🔥 only desktop animation
-if (window.innerWidth > 768) {
+  // 🔥 only desktop animation
+  if (window.innerWidth > 768) {
+    page1_tl.from(
+      'nav h4, nav button',
+      {
+        y: -30,
+        duration: 1,
+        opacity: 0,
+        stagger: 0.11,
+        ease: 'power4.out'
+      },
+      '-=0.63'
+    )
+  } else {
+    // 🔥 mobile a khali menu icon animate hobe
+    page1_tl.from(
+      '.part3 i',
+      {
+        y: -30,
+        duration: 1,
+        opacity: 0,
+        scale: 0.6,
+        ease: 'power4.out'
+      },
+      '-=0.63'
+    )
+  }
+
   page1_tl.from(
-    'nav h4, nav button',
+    '.centerPart1 p',
     {
-      y: -30,
-      duration: 1,
       opacity: 0,
-      stagger: 0.11,
-      ease: 'power4.out'
+      x: -40,
+      duration: 0.7
     },
-    '-=0.63'
+    '-=1.3'
   )
-} else {
-  // 🔥 mobile a khali menu icon animate hobe
+
   page1_tl.from(
-    '.part3 i',
+    '.btn',
     {
-      y: -30,
-      duration: 1,
       opacity: 0,
-      scale: 0.6,
-      ease: 'power4.out'
+      x: -40,
+      duration: 0.7,
+      filter: 'blur(2px)'
     },
-    '-=0.63'
+    '-=1'
   )
-}
-
-page1_tl.from(
-  '.centerPart1 p',
-  {
-    opacity: 0,
-    x: -40,
-    duration: 0.7
-  },
-  '-=1.3'
-)
-
-page1_tl.from(
-  '.btn',
-  {
-    opacity: 0,
-    x: -40,
-    duration: 0.7,
-    filter: 'blur(2px)'
-  },
-  '-=1'
-)
-page1_tl.from(
-  '.centerPart2',
-  {
-    opacity: 0,
-    // y:20,
-    duration: 0.5,
-    scale: 0.89
-  },
-  '-=1'
-)
-page1_tl.from(
-  '.logoWrap',
-  {
-    opacity: 0,
-    duration: 1
-    // y: 40
-  },
-  '-=1'
-)
-
-// ----------------------brand_logo_move------------------------------------
-function brand_logo_move () {
-  const totalWidth = document.querySelector('.sectionBottom').offsetWidth
-
-  const forward = gsap.fromTo(
-    '.sectionBottom',
-    { x: 0 },
+  page1_tl.from(
+    '.centerPart2',
     {
-      x: -totalWidth,
-      duration: 12,
-      ease: 'none',
-      repeat: -1,
-      paused: true
-    }
+      opacity: 0,
+      // y:20,
+      duration: 0.5,
+      scale: 0.89
+    },
+    '-=1'
   )
-
-  const backward = gsap.fromTo(
-    '.sectionBottom',
-    { x: -totalWidth },
+  page1_tl.from(
+    '.logoWrap',
     {
-      x: 0,
-      duration: 12,
-      ease: 'none',
-      repeat: -1,
-      paused: true
-    }
+      opacity: 0,
+      duration: 1
+      // y: 40
+    },
+    '-=1'
   )
 
-  // ✅ শুরুতে right দিকে চলবে
-  backward.play()
-  let current = 'backward'
+  // ----------------------brand_logo_move------------------------------------
+  function brand_logo_move () {
+    const totalWidth = document.querySelector('.sectionBottom').offsetWidth
 
-  ScrollTrigger.create({
-    onUpdate: evt => {
-      if (evt.direction === 1 && current !== 'forward') {
-        // নিচে scroll → left
-        const progress = 1 - backward.progress()
-        backward.pause()
-        forward.progress(progress).play()
-        current = 'forward'
-
-        gsap.to('.sectionBottom i', { rotate: 180 })
-      } else if (evt.direction === -1 && current !== 'backward') {
-        // উপরে scroll → right
-        const progress = 1 - forward.progress()
-        forward.pause()
-        backward.progress(progress).play()
-        current = 'backward'
-
-        gsap.to('.sectionBottom i', { rotate: 360 })
+    const forward = gsap.fromTo(
+      '.sectionBottom',
+      { x: 0 },
+      {
+        x: -totalWidth,
+        duration: 12,
+        ease: 'none',
+        repeat: -1,
+        paused: true
       }
+    )
+
+    const backward = gsap.fromTo(
+      '.sectionBottom',
+      { x: -totalWidth },
+      {
+        x: 0,
+        duration: 12,
+        ease: 'none',
+        repeat: -1,
+        paused: true
+      }
+    )
+
+    // ✅ শুরুতে right দিকে চলবে
+    backward.play()
+    let current = 'backward'
+
+    ScrollTrigger.create({
+      onUpdate: evt => {
+        if (evt.direction === 1 && current !== 'forward') {
+          // নিচে scroll → left
+          const progress = 1 - backward.progress()
+          backward.pause()
+          forward.progress(progress).play()
+          current = 'forward'
+
+          gsap.to('.sectionBottom i', { rotate: 180 })
+        } else if (evt.direction === -1 && current !== 'backward') {
+          // উপরে scroll → right
+          const progress = 1 - forward.progress()
+          forward.pause()
+          backward.progress(progress).play()
+          current = 'backward'
+
+          gsap.to('.sectionBottom i', { rotate: 360 })
+        }
+      }
+    })
+  }
+  brand_logo_move()
+}
+page1_animation()
+
+// -------------------------------------page2----------------------------->
+function page2_animation () {
+  let texts = 'Services'
+  let char = texts.split('')
+  char.forEach(oneChar => {
+    service.innerHTML += `<span>${oneChar}</span>`
+  })
+
+  let page2_top = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.section2',
+      // markers: true,
+      start: '-10% 58%',
+      end: '+=30%'
     }
   })
+  page2_top.from('.services h3 ', {
+    delay: 0.1,
+    x: -50,
+    opacity: 0,
+    duration: 0.3
+  })
+  page2_top.from('.services h3 span', {
+    duration: 0.5,
+    stagger: 0.12,
+    y: 50,
+    opacity: 0,
+    ease: 'back.out(2)'
+  })
+
+  page2_top.to(
+    '#span1',
+    {
+      backgroundPosition: '0% 0',
+      duration: 1.3,
+      ease: 'power2.out'
+    },
+    '-=1.1'
+  )
+
+  page2_top.to(
+    '#span2',
+    {
+      backgroundPosition: '100% 0',
+      duration: 1.3,
+      ease: 'power2.out'
+    },
+    '-=1'
+  )
+
+  let page2_bottom = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.section2 .container',
+      start: '-10% 58%',
+      end: '+=30%',
+      scrub: 1,
+      // markers:true,
+      start: '-10% 58%',
+      end: '90% 58%'
+    }
+  })
+
+  page2_bottom.from(
+    '.elemen.left.div1',
+    {
+      x: -100,
+      opacity: 0,
+      duration: 1.3
+    },
+    'animate1'
+  )
+  page2_bottom.from(
+    '.elemen.black.right.div2',
+    {
+      x: 100,
+      opacity: 0,
+      duration: 1.3
+    },
+    'animate1'
+  )
+  page2_bottom.from(
+    '.elemen.black.left.div3',
+    {
+      x: -100,
+      opacity: 0,
+      duration: 2
+    },
+    'animate2'
+  )
+  page2_bottom.from(
+    '.elemen.right.div4',
+    {
+      x: 100,
+      opacity: 0,
+      duration: 2
+    },
+    'animate2'
+  )
 }
-brand_logo_move()
+page2_animation() 
 
-// -------------------------------------page2---------------------------------
-let texts = 'Services'
-let char = texts.split('')
-char.forEach(oneChar => {
-  service.innerHTML += `<span>${oneChar}</span>`
-})
-
-let page2 = gsap.timeline({
-  scrollTrigger: {
-    trigger: '.section2',
-    // markers: true,
-    start: '-10% 58%',
-    end: '+=30%'
-  }
-})
-page2.from('.services h3 ', {
-  delay: 0.1,
-  x: -50,
-  opacity: 0,
-  duration: 0.3
-})
-page2.from('.services h3 span', {
-  duration: 0.5,
-  stagger: 0.12,
-  y: 50,
-  opacity: 0,
-  ease: 'back.out(2)'
-})
-
-
-page2.to('#span1', {
-  backgroundPosition: '0% 0',
-  duration: 1.1,
-  ease: 'power2.out'
-},"-=1.1")
-
-page2.to('#span2', {
-  backgroundPosition: '100% 0',
-  duration: 1,
-  ease: 'power2.out'
-}, "-=1")
+// ------------------------------------footer------------------------------->
